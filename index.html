@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="木犀的个人博客与作品集：AI 应用落地、Agent Skill 工程、零依赖引擎与静态交付运营。旗舰项目：漫游 · 定制互动旅游地图。">
+<title>木犀 · 把想法做成能交付的东西</title>
+<style>
+:root{--bg:#0b1220;--bg2:#0e1626;--panel:#121c30;--line:#22304a;--ink:#e8eef6;--muted:#93a5bb;--gold:#f0b429;--gold-l:#ffd76a;--teal:#5cd6ff;--green:#3ecf8e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:56px}
+nav .logo{font-weight:800;letter-spacing:.06em;color:var(--gold-l);font-size:16px;white-space:nowrap}
+nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--muted);font-size:13.5px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav .links a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+nav .cta{flex:none;background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#3a2600;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px}
+header.hero{padding:76px 0 54px;background:radial-gradient(900px 420px at 78% -10%,rgba(240,180,41,.16),transparent 60%),radial-gradient(700px 380px at 12% 8%,rgba(92,214,255,.10),transparent 60%)}
+.hero .kicker{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.28em}
+.hero h1{font-size:clamp(30px,5.4vw,50px);line-height:1.22;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--gold-l)}
+.hero .quote{color:var(--muted);font-size:15px;max-width:660px;margin:0 0 22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.tags span{font-size:12px;color:var(--teal);border:1px solid rgba(92,214,255,.35);background:rgba(92,214,255,.08);padding:4px 11px;border-radius:999px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px}
+.btn.gold{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#3a2600;box-shadow:0 10px 26px rgba(240,180,41,.28)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--gold)}
+.hero .soc{color:var(--muted);font-size:13px}
+.stats{border-block:1px solid var(--line);background:var(--bg2)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:22px 20px}
+.stats b{display:block;font-size:clamp(18px,2.6vw,26px);color:var(--gold-l);font-weight:800}
+.stats span{font-size:12px;color:var(--muted)}
+section{padding:58px 0}
+section h2{font-size:clamp(21px,3vw,28px);margin:0 0 6px}
+section .sub{color:var(--muted);font-size:14px;margin:0 0 26px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:rgba(240,180,41,.5)}
+.card h3{margin:0 0 8px;font-size:16px;color:var(--gold-l)}
+.card p{margin:0;font-size:13.5px;color:var(--muted)}
+.card .proof{margin-top:10px;font-size:12px;color:var(--green)}
+.card .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px}
+.card .links a{border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--teal)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink)}
+.flow i{color:var(--gold);font-style:normal}
+.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:22px}
+.timeline .item{position:relative;margin:0 0 18px}
+.timeline .item::before{content:'';position:absolute;left:-28px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.timeline b{display:block;font-size:13px;color:var(--gold-l);letter-spacing:.04em}
+.timeline p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+details.faq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 10px}
+details.faq summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.faq summary::after{content:'＋';color:var(--gold)}
+details.faq[open] summary::after{content:'－'}
+details.faq p{color:var(--muted);font-size:13.5px;margin:10px 0 0}
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:34px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--gold-l)}
+footer .x{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--ink)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}.stats .wrap{grid-template-columns:repeat(3,1fr)}header.hero{padding:52px 0 40px}}
+@media(max-width:520px){.g4{grid-template-columns:1fr}.stats .wrap{grid-template-columns:repeat(2,1fr)}nav .wrap{gap:10px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <span class="logo">木犀 · MUXI</span>
+  <div class="links">
+    <a href="#about">关于</a><a href="#projects">项目</a><a href="#stack">技术栈</a><a href="#log">动态</a><a href="#coop">合作</a><a href="#contact">联系</a>
+  </div>
+  <a class="cta" href="/tg/order/">定制攻略</a>
+</div></nav>
+
+<header class="hero" id="about"><div class="wrap">
+  <div class="kicker">PERSONAL BLOG &amp; PORTFOLIO</div>
+  <h1>木犀：把想法做成<em>能交付的东西</em></h1>
+  <p class="quote">一个人跑通全链路：需求聊天页 → Agent Skill → 零依赖引擎 → 静态交付与备案上线 → 闲鱼担保收款。当前专注 AI 应用落地与工具产品化。<!-- TODO: 换成你的自我介绍 --></p>
+  <div class="tags"><span>Agent Skill 工程</span><span>Node 零依赖引擎</span><span>高德 JS API</span><span>单文件交付</span><span>静态站运营</span><span>ICP 备案实践</span><span>浏览器自动化验收</span><span>Java 中台（主业）</span></div>
+  <div class="btns">
+    <a class="btn gold" href="#projects">看项目案例</a>
+    <a class="btn ghost" href="/tg/order/">订购互动旅游地图</a>
+    <span class="soc"><a href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">𝕏 @muxi209_ai</a> · <a href="https://github.com/Sigma429" target="_blank" rel="noreferrer">GitHub Sigma429</a></span>
+  </div>
+</div></header>
+
+<div class="stats"><div class="wrap">
+  <div><b>1</b><span>MIT 开源 Skill/引擎</span></div>
+  <div><b>3</b><span>可交互示例作品</span></div>
+  <div><b>27</b><span>引擎自动化测试</span></div>
+  <div><b>48h</b><span>订单交付 SLA</span></div>
+  <div><b>5min</b><span>push 到上线通道</span></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>一条想法的落地路线</h2>
+  <p class="sub">以"漫游 · 互动旅游地图"为例，从念头到收款的完整路径。</p>
+  <div class="flow reveal">
+    <span>需求聊天页收单</span><i>→</i><span>Agent Skill 调研生成数据</span><i>→</i><span>零依赖引擎 build 单文件页</span><i>→</i><span>publish 进站点仓库</span><i>→</i><span>ECS cron 5min 拉取上线</span><i>→</i><span>闲鱼担保收款交付</span>
+  </div>
+</div></section>
+
+<section id="why" style="background:var(--bg2)"><div class="wrap">
+  <h2>做事方式</h2>
+  <p class="sub">四个一直坚持的原则，每个都有落地证据。</p>
+  <div class="grid g4">
+    <div class="card reveal"><h3>全链路一个人闭环</h3><p>从产品、引擎、部署、备案到定价与售后边界，全部自己设计并跑通。</p><p class="proof">上海 ECS + ICP 备案在审 + 闲鱼 SKU 体系</p></div>
+    <div class="card reveal"><h3>零依赖优先</h3><p>引擎单文件 Node CLI、交付单文件 HTML；没有构建链和后端，服务器只做"拉文件+发文件"。</p><p class="proof">27 项 node:test + GitHub Actions</p></div>
+    <div class="card reveal"><h3>安全与诚实当功能做</h3><p>Key 不进产物、referer 白名单锁域；估算永远标注、坐标绝不伪造、降级永远声明。</p><p class="proof">白名单反证验收 + 页内诚实标签</p></div>
+    <div class="card reveal"><h3>验收自动化</h3><p>每批功能用浏览器自动化跑交互矩阵（筛选/步进/拖拽/键盘），公网 canary 轮询确认部署。</p><p class="proof">移动端 28 项断言全绿记录</p></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>项目案例</h2>
+  <p class="sub">点开即玩，全部真实在线。</p>
+  <div class="grid g2">
+    <div class="card reveal"><h3>漫游 · 定制互动旅游地图（旗舰）</h3><p>把旅行攻略做成能逐站步进、能筛选、带预算表的单文件交互网页：高德真实底图、路网路线、人均/整单预算、长图海报、下单聊天页与闲鱼担保交付闭环。引擎 MIT 开源。</p><div class="links"><a href="/tg/" target="_blank" rel="noreferrer">产品页</a><a href="/tg/t/yantai-demo/" target="_blank" rel="noreferrer">烟台示例</a><a href="/tg/t/huangshan-demo/" target="_blank" rel="noreferrer">黄山示例</a><a href="/tg/order/" target="_blank" rel="noreferrer">下单页</a><a href="https://github.com/Sigma429/travel-guide-amap" target="_blank" rel="noreferrer">引擎仓库</a></div></div>
+    <div class="card reveal"><h3>travel-guide-site 交付站点</h3><p>私有仓库即站点：作品集根页、下单聊天页、t/&lt;slug&gt; 订单目录；服务器 cron 快进拉取，push 即上线；含 Key 配置件靠白名单兜底。</p><div class="links"><a href="/tg/works/" target="_blank" rel="noreferrer">作品画廊</a></div></div>
+    <div class="card reveal"><h3>ai-goofish-monitor 闲鱼运营自动化</h3><p>闲鱼侧监控与自动化工具（本地项目）：含 Web UI、浏览器扩展与任务状态守卫，服务于虚拟商品运营环节。</p><div class="links"><span style="color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px">本地未公开</span></div></div>
+    <div class="card reveal"><h3>更多与历史</h3><p>GitHub 上还有若干实验与工具仓库；旅行地图引擎派生自 life-trace-amap（人生经纬）的交互骨架，README 已署名致谢。</p><div class="links"><a href="https://github.com/Sigma429" target="_blank" rel="noreferrer">GitHub 主页</a></div></div>
+  </div>
+</div></section>
+
+<section id="stack" style="background:var(--bg2)"><div class="wrap">
+  <h2>技术栈</h2>
+  <p class="sub">按使用场景分组，只列真用过的。</p>
+  <div class="grid g4">
+    <div class="card reveal"><h3>Agent 与 Skill</h3><p>ZCode / Claude Skill 工程、MCP 工具链、工作流与提示词设计、浏览器自动化验收。</p></div>
+    <div class="card reveal"><h3>前端交付物</h3><p>原生 JS/CSS 单文件页面、Canvas 海报、高德 JS API 2.0、移动端触摸与响应式。</p></div>
+    <div class="card reveal"><h3>引擎与运维</h3><p>Node.js 零依赖 CLI、nginx / Linux、GitHub Actions、cron 交付通道、Let's Encrypt（备案后）。</p></div>
+    <div class="card reveal"><h3>主业栈</h3><p>Java / Spring Boot 中台、Maven、MySQL；中台代码规范与多线程规范的日常实践。</p></div>
+  </div>
+</div></section>
+
+<section id="writing"><div class="wrap">
+  <h2>文章</h2>
+  <p class="sub">写作栏目筹备中：计划写"零依赖引擎设计""静态交付与备案实战""闲鱼虚拟商品闭环"三个系列。</p>
+  <div class="card reveal"><h3>敬请期待</h3><p>第一篇预计写这次从 skill 到收款的全链路复盘，含踩坑清单（引导层遮罩、浅色主题对比度、payload 翻倍、cron 静默失败……）。</p></div>
+</div></section>
+
+<section id="log" style="background:var(--bg2)"><div class="wrap">
+  <h2>近期动态</h2>
+  <div class="timeline">
+    <div class="item reveal"><b>2026-12-31</b><p>移动端专项收尾：步进导航、固定索引卡、面板自由拖拽三档；博客首页上线，产品站迁至 /tg/。</p></div>
+    <div class="item reveal"><b>2026-12-30</b><p>上海 ECS 部署完成、ICP 备案提交；高德白名单四条实测生效；下单聊天页与作品集上线。</p></div>
+    <div class="item reveal"><b>2026-12-28</b><p>travel-guide-site 作品集站点建立；ToC 体验批（打卡/人数预算/海报/引导）合入引擎。</p></div>
+    <div class="item reveal"><b>2026-12-24</b><p>travel-guide skill v1 开源（MIT）：零依赖引擎 + 杭州/烟台示例 + 路网实测路线。</p></div>
+  </div>
+</div></section>
+
+<section id="coop"><div class="wrap">
+  <h2>合作</h2>
+  <p class="sub">小单走平台担保，大聊走 𝕏 私信。</p>
+  <div class="grid g3">
+    <div class="card reveal"><h3>定制旅游地图</h3><p>49–139 元/单，48h 交付含 1 年托管；闲鱼担保交易。</p><div class="links"><a href="/tg/order/">去下单页</a></div></div>
+    <div class="card reveal"><h3>Skill / 引擎定制</h3><p>地图类、单文件交付类 Agent Skill 的需求分析与实现咨询。</p><div class="links"><a href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">𝕏 私信</a></div></div>
+    <div class="card reveal"><h3>技术交流</h3><p>静态交付、备案流程、闲鱼虚拟商品合规踩坑，欢迎互关交流。</p><div class="links"><a href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">𝕏 @muxi209_ai</a></div></div>
+  </div>
+</div></section>
+
+<section id="faq" style="background:var(--bg2)"><div class="wrap">
+  <h2>常见疑问</h2>
+  <details class="faq reveal"><summary>为什么整套产品没有后端？</summary><p>静态单文件 + cron 拉取把运维面压到最小：服务器被毁=重跑一段脚本重建；客户侧零安装。交互智能放在履约侧（Agent），页面只承担展示与收单。</p></details>
+  <details class="faq reveal"><summary>地图 Key 和订单数据安全吗？</summary><p>Key 只存在于服务器配置件且被高德 referer 白名单锁域；订单仓库私有；聊天页不碰钱，支付走闲鱼担保。</p></details>
+  <details class="faq reveal"><summary>博客会更新什么？</summary><p>项目复盘与技术系列文（见"文章"栏），以及每次大版本上线的动态时间线。</p></details>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <a class="x" href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">𝕏 @muxi209_ai</a>
+  <a href="https://github.com/Sigma429" target="_blank" rel="noreferrer">GitHub</a>
+  <a href="/tg/order/">下单聊天页</a>
+  <a href="/tg/">旅游地图产品页</a>
+  <span style="margin-left:auto">© 2026 木犀<span id="icp"></span></span>
+</div></footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){Array.prototype.forEach.call(els,function(el){el.classList.add('in');});}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    Array.prototype.forEach.call(els,function(el){io.observe(el);});
+  }
+  fetch('/tg/site.json').then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(j&&j.icp){var a=document.createElement('a');a.href='https://beian.miit.gov.cn/';a.target='_blank';a.rel='noreferrer';a.textContent='　'+j.icp;document.getElementById('icp').append(a);}
+  }).catch(function(){});
+})();
+</script>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</body>
+</html>
