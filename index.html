@@ -4,246 +4,276 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f6fb">
-<meta name="description" content="沐兮：Agent 创作 | AI 工具。持续分享 AI 热门资讯与实用玩法，把相信的工具做成能交付的成品。">
+<meta name="description" content="沐兮：Agent 创作 | AI 工具。分享 AI 工具实测与实用玩法，把相信的东西做成能交付的成品。">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <title>沐兮 · Agent 创作 | AI 工具</title>
 <style>
 :root{
   --bg:#f4f6fb;--surface:#ffffff;--surface2:#eef1f8;--ink:#131726;--ink2:#454b62;--ink3:#6a7088;
   --line:#e0e4ef;--cobalt:#2d48d8;--cobalt-soft:#e8ecff;--route:#e85d17;--route-soft:#fff0e6;
-  --navy:#0d1120;--navy2:#1d2550;--peri:#8fa2ff;--green:#22a06b;
+  --navy:#0d1120;--peri:#8fa2ff;--green:#22a06b;--green-soft:#e6f7ef;
   --shadow:0 1px 2px rgba(19,23,38,.04),0 16px 36px -24px rgba(45,72,216,.35);
-  --r:20px;--maxw:1180px;--font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r:20px;--maxw:1240px;--font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --font-num:"SF Pro Display","Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,var(--font);
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--cobalt);text-decoration:none}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
-nav .logo{font-weight:800;font-size:17px;color:var(--ink);letter-spacing:.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
-nav .logo i{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--cobalt),var(--peri));display:inline-block}
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:58px}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:var(--ink);white-space:nowrap}
+nav .logo img{width:30px;height:30px;border-radius:9px;box-shadow:0 3px 10px -3px rgba(45,72,216,.5)}
 nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 nav .links::-webkit-scrollbar{display:none}
-nav .links a{color:var(--ink2);font-size:14px;font-weight:600;padding:7px 12px;border-radius:10px;white-space:nowrap}
+nav .links a{color:var(--ink2);font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:10px;white-space:nowrap}
 nav .links a:hover{color:var(--cobalt);background:var(--cobalt-soft)}
-nav .cta{flex:none;background:var(--cobalt);color:#fff;font-weight:700;font-size:14px;padding:9px 18px;border-radius:12px;box-shadow:0 8px 20px -8px rgba(45,72,216,.5)}
-header.hero{padding:34px 0 8px}
-.hero-panel{background:linear-gradient(140deg,var(--navy) 0%,var(--navy2) 58%,#26307a 100%);border-radius:28px;padding:clamp(38px,6vw,68px) clamp(26px,5vw,64px);color:#e9ecf6;position:relative;overflow:hidden}
-.hero-panel::before{content:'';position:absolute;inset:0;background:radial-gradient(560px 260px at 82% 0%,rgba(143,162,255,.28),transparent 65%),radial-gradient(420px 220px at 8% 100%,rgba(232,93,23,.18),transparent 60%);pointer-events:none}
-.hero-panel>*{position:relative}
-.hero .kicker{color:var(--route);font-size:12.5px;font-weight:800;letter-spacing:.3em}
-.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.16;margin:14px 0 6px;color:#fff;letter-spacing:-.01em}
-.hero .tagline{font-size:clamp(16px,2.2vw,20px);color:var(--peri);font-weight:700;margin:0 0 14px}
-.hero .quote{color:#b3b9cf;font-size:15.5px;max-width:700px;margin:0 0 22px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.tags span{font-size:12.5px;font-weight:600;color:#cdd5ff;border:1px solid rgba(143,162,255,.35);background:rgba(143,162,255,.10);padding:5px 12px;border-radius:999px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
-.badges span{font-size:12px;color:#8a91aa;border:1px dashed rgba(138,145,170,.5);border-radius:999px;padding:4px 12px}
-.hero .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 24px;border-radius:13px;font-weight:700;font-size:15px}
-.btn.solid{background:var(--cobalt);color:#fff;box-shadow:0 12px 28px -10px rgba(45,72,216,.65)}
-.btn.solid:hover{background:#2338b8}
-.btn.ghost{border:1px solid rgba(233,236,246,.35);color:#e9ecf6}
-.btn.ghost:hover{border-color:var(--peri);color:var(--peri)}
-.hero .plats{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13.5px;color:#8a91aa}
-.hero .plats a{color:var(--peri);font-weight:600}
-.stats{padding:26px 0 6px}
-.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px}
-.stat b{display:block;font-family:var(--font-num);font-size:clamp(20px,2.4vw,28px);font-weight:800;color:var(--cobalt);letter-spacing:-.02em}
-.stat span{font-size:12.5px;color:var(--ink3);font-weight:600}
-section{padding:56px 0}
-section.alt{background:var(--surface2)}
-section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:-.01em}
-section .sub{color:var(--ink3);font-size:15px;margin:0 0 28px}
-.grid{display:grid;gap:16px}
+nav .cta{flex:none;background:var(--cobalt);color:#fff;font-weight:700;font-size:13px;padding:8px 16px;border-radius:11px;box-shadow:0 8px 20px -8px rgba(45,72,216,.5)}
+.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start;padding:26px 0 10px}
+.side{position:sticky;top:76px}
+.profile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.profile .cover{height:96px;background:linear-gradient(135deg,var(--cobalt-soft),#fdeee2 60%,var(--surface2));position:relative}
+.profile .cover::after{content:'';position:absolute;inset:0;background:radial-gradient(120px 60px at 82% 20%,rgba(232,93,23,.25),transparent 70%)}
+.profile .ava{width:92px;height:92px;border-radius:26px;border:4px solid #fff;box-shadow:0 10px 26px -10px rgba(45,72,216,.55);position:absolute;left:26px;top:52px}
+.profile .body{padding:56px 24px 24px}
+.profile h1{margin:0 0 4px;font-size:24px;letter-spacing:-.01em}
+.profile .tagline{color:var(--ink2);font-size:14px;font-weight:600;margin:0 0 12px}
+.profile .quote{color:var(--ink3);font-size:13.5px;margin:0 0 16px}
+.statuspill{display:inline-flex;align-items:center;gap:7px;background:var(--green-soft);color:var(--green);font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 13px;margin:0 0 14px}
+.statuspill i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.pills span{font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px}
+.pills span.hot{color:var(--route);background:var(--route-soft)}
+.pills span.cool{color:var(--cobalt);background:var(--cobalt-soft)}
+.pills span.gray{color:var(--ink2);background:var(--surface2)}
+.side h4{margin:0 0 10px;font-size:12px;color:var(--ink3);letter-spacing:.14em;font-weight:800}
+.ids{display:flex;flex-direction:column;gap:10px;margin:0 0 18px}
+.ids a{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
+.ids a:hover{border-color:rgba(45,72,216,.45)}
+.ids .ic{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff}
+.ids b{display:block;font-size:13.5px;color:var(--ink)}
+.ids span{font-size:11.5px;color:var(--ink3)}
+.side .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:12px;font-weight:700;font-size:14px}
+.btn.solid{background:var(--route);color:#fff;box-shadow:0 10px 22px -10px rgba(232,93,23,.6)}
+.btn.solid:hover{background:#d04f0f}
+.btn.ghost{border:1px solid var(--line);color:var(--ink2);background:var(--surface)}
+.btn.ghost:hover{border-color:var(--cobalt);color:var(--cobalt)}
+main{min-width:0;display:flex;flex-direction:column;gap:22px}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 28px}
+.block>.bh{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.block>.bh .ic{width:34px;height:34px;border-radius:11px;background:var(--cobalt-soft);color:var(--cobalt);display:flex;align-items:center;justify-content:center;font-size:16px}
+.block>.bh h2{margin:0;font-size:20px;letter-spacing:-.01em}
+.block>.sub{color:var(--ink3);font-size:13.5px;margin:0 0 20px}
+.grid{display:grid;gap:14px}
 .g4{grid-template-columns:repeat(4,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g2{grid-template-columns:repeat(2,1fr)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;transition:transform .18s,border-color .18s}
-.card:hover{transform:translateY(-3px);border-color:rgba(45,72,216,.45)}
-.card h3{margin:0 0 8px;font-size:17px;color:var(--ink)}
-.card h3 .ptag{font-size:11px;font-weight:800;color:var(--route);background:var(--route-soft);border-radius:999px;padding:3px 10px;margin-right:8px;vertical-align:2px}
-.card p{margin:0;font-size:14px;color:var(--ink2)}
-.card ul{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink2)}
-.card ul li{margin:4px 0}
-.card .proof{margin-top:12px;font-size:12.5px;color:var(--green);font-weight:600}
-.card .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
-.card .links a{background:var(--cobalt-soft);color:var(--cobalt);font-weight:700;border-radius:999px;padding:5px 13px}
-.card .links a:hover{background:#dbe2ff}
-.card .links span{border:1px solid var(--line);border-radius:999px;padding:5px 13px;color:var(--ink3)}
-details.case{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
-details.case summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--cobalt);list-style:none}
-details.case summary::before{content:'▸ '}
-details.case[open] summary::before{content:'▾ '}
-details.case p{font-size:13px;margin:8px 0 0}
-details.case b{color:var(--ink)}
-.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.flow span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--ink2);box-shadow:var(--shadow)}
+.mini{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.mini h3{margin:0 0 6px;font-size:15px}
+.mini p{margin:0;font-size:13px;color:var(--ink2)}
+.mini ul{margin:8px 0 0;padding-left:17px;font-size:12.5px;color:var(--ink2)}
+.mini ul li{margin:3px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow span{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--ink2)}
 .flow i{color:var(--route);font-style:normal;font-weight:800}
-.post{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 20px;margin:0 0 12px}
-.post .d{flex:none;font-family:var(--font-num);font-size:12.5px;font-weight:800;color:var(--route);background:var(--route-soft);border-radius:10px;padding:6px 10px}
-.post b{display:block;font-size:15px}
-.post p{margin:2px 0 0;font-size:13.5px;color:var(--ink3)}
-.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:26px}
-.timeline .item{position:relative;margin:0 0 22px}
-.timeline .item::before{content:'';position:absolute;left:-33px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 4px var(--cobalt-soft)}
-.timeline b{display:block;font-family:var(--font-num);font-size:13.5px;color:var(--cobalt);font-weight:800;letter-spacing:.04em}
-.timeline p{margin:3px 0 0;font-size:14px;color:var(--ink2)}
-details.faq{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:0 0 12px;box-shadow:var(--shadow)}
-details.faq summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px;color:var(--ink)}
+.stackgroup{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stackgroup h3{margin:0 0 10px;font-size:14.5px;display:flex;gap:8px;align-items:center}
+.stackgroup h3 i{font-style:normal;color:var(--cobalt)}
+.stackgroup .pills{margin:0}
+.postgroup h3{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px}
+.postgroup h3 i{font-style:normal;color:var(--route)}
+.postgroup .note{font-size:12px;color:var(--ink3);margin:0 0 10px}
+.postrow{display:block;padding:11px 0;border-top:1px dashed var(--line)}
+.postrow:first-of-type{border-top:0}
+.postrow b{display:block;font-size:14px;color:var(--ink);font-weight:700}
+.postrow b:hover{color:var(--cobalt)}
+.postrow span{font-size:12px;color:var(--ink3)}
+.postrow.prep b{color:var(--ink3);font-weight:600}
+.case{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.case .ptag{display:inline-block;font-size:11.5px;font-weight:800;color:var(--route);background:var(--route-soft);border-radius:999px;padding:4px 12px;margin:0 0 10px}
+.case h3{margin:0 0 8px;font-size:18px}
+.case p{margin:0 0 14px;font-size:14px;color:var(--ink2)}
+.case .links{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.case .links a{background:var(--cobalt-soft);color:var(--cobalt);font-weight:700;border-radius:999px;padding:6px 14px}
+.case .links a:hover{background:#dbe2ff}
+details.xcase{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+details.xcase summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--cobalt);list-style:none}
+details.xcase summary::before{content:'▸ '}
+details.xcase[open] summary::before{content:'▾ '}
+details.xcase p{font-size:13px;margin:8px 0 0}
+details.xcase b{color:var(--ink)}
+.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:24px}
+.timeline .item{position:relative;margin:0 0 18px}
+.timeline .item::before{content:'';position:absolute;left:-31px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 4px var(--cobalt-soft)}
+.timeline b{display:block;font-family:var(--font-num);font-size:13px;color:var(--cobalt);font-weight:800;letter-spacing:.04em}
+.timeline p{margin:2px 0 0;font-size:13.5px;color:var(--ink2)}
+details.faq{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 10px}
+details.faq summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:10px;color:var(--ink)}
 details.faq summary::after{content:'＋';color:var(--cobalt);font-weight:800}
 details.faq[open] summary::after{content:'－'}
-details.faq p{color:var(--ink2);font-size:14px;margin:10px 0 0}
-footer{background:var(--navy);color:#8a91aa;padding:40px 0 46px;font-size:13.5px;margin-top:20px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+details.faq p{color:var(--ink2);font-size:13.5px;margin:8px 0 0}
+footer{background:var(--navy);color:#8a91aa;padding:36px 0 42px;font-size:13px;margin-top:26px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
 footer a{color:#b3b9cf}
 footer a:hover{color:var(--peri)}
-footer .x{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(143,162,255,.35);background:rgba(143,162,255,.10);border-radius:999px;padding:8px 16px;color:#e9ecf6;font-weight:700}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+footer .x{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(143,162,255,.35);background:rgba(143,162,255,.10);border-radius:999px;padding:7px 15px;color:#e9ecf6;font-weight:700}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
 .reveal.in{opacity:1;transform:none}
-@media(max-width:960px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}.stats .wrap{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){.g4{grid-template-columns:1fr}.stats .wrap{grid-template-columns:repeat(2,1fr)}nav .wrap{gap:10px}.hero-panel{border-radius:22px}}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.side{position:static}.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}}
+@media(max-width:560px){.g4{grid-template-columns:1fr}nav .wrap{gap:8px}.block{padding:20px 18px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <span class="logo"><i></i>沐兮</span>
+  <span class="logo"><img src="assets/logo.svg" alt="沐兮 logo">沐兮</span>
   <div class="links">
-    <a href="#direction">方向</a><a href="#projects">项目</a><a href="#stack">技术栈</a><a href="#posts">文章</a><a href="#log">动态</a><a href="#coop">合作</a><a href="#faq">问答</a>
+    <a href="#stack">技术栈</a><a href="#posts">文章</a><a href="#project">项目</a><a href="#log">动态</a><a href="#coop">合作</a><a href="#faq">问答</a><a href="#contact">联系</a>
   </div>
   <a class="cta" href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">关注 𝕏</a>
 </div></nav>
 
-<header class="hero" id="about"><div class="wrap">
-  <div class="hero-panel">
-    <div class="kicker">PERSONAL BLOG · 个人博客</div>
-    <h1>沐兮</h1>
-    <p class="tagline">Agent 创作 | AI 工具</p>
-    <p class="quote">持续分享 AI 热门资讯与实用玩法；不追概念，追"能打开、能用、能交付"的东西。白天写 Java 中台，晚上把想法做成产品。<!-- TODO: 换成你自己的自我介绍 --></p>
-    <div class="tags"><span>Agent Skill 工程</span><span>AI 工具实测</span><span>Node 零依赖引擎</span><span>浏览器自动化</span><span>静态站运营</span><span>Java 中台（主业）</span></div>
-    <div class="badges"><span>𝕏 创作者 · 2026.12 起</span><span>GitHub 开源作者 · MIT</span><span>阿里云 ICP 备案人（在审）</span><span>闲鱼虚拟商品卖家（筹备）</span></div>
-    <div class="btns">
-      <a class="btn solid" href="#posts">读我的分享</a>
-      <a class="btn ghost" href="#projects">看做过什么</a>
+<div class="wrap layout">
+  <aside class="side">
+    <div class="profile">
+      <div class="cover"></div>
+      <img class="ava" src="assets/logo.svg" alt="沐兮头像">
+      <div class="body">
+        <h1>沐兮</h1>
+        <p class="tagline">Agent 创作 | AI 工具</p>
+        <p class="quote">不追概念，只追能打开、能用、能交付的东西。</p>
+        <span class="statuspill"><i></i>开放 AI 工具实测交流</span>
+        <div class="pills">
+          <span class="hot">AI 工具实测</span><span class="cool">Agent / Skill</span><span class="cool">零依赖引擎</span><span class="gray">浏览器自动化</span><span class="gray">静态站交付</span>
+        </div>
+        <h4>在线身份</h4>
+        <div class="ids">
+          <a href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer"><span class="ic" style="background:#14171a">𝕏</span><span><b>@muxi209_ai</b><span>AI 热门资讯 · 实用玩法 · 冷静观察</span></span></a>
+          <a href="https://github.com/Sigma429" target="_blank" rel="noreferrer"><span class="ic" style="background:#24292f">G</span><span><b>Sigma429</b><span>开源 Skill 与工具仓库</span></span></a>
+        </div>
+        <div class="btns">
+          <a class="btn solid" href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">𝕏 私信交流</a>
+          <a class="btn ghost" href="#project">看项目</a>
+        </div>
+      </div>
     </div>
-    <div class="plats">
-      <span>𝕏 <a href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">@muxi209_ai</a></span>
-      <span>GitHub <a href="https://github.com/Sigma429" target="_blank" rel="noreferrer">Sigma429</a></span>
-      <span>产品站 <a href="/tg/" >漫游 · 互动旅游地图</a></span>
-      <span>下单 <a href="/tg/order/">聊天提需求</a></span>
+  </aside>
+
+  <main>
+    <div class="block reveal">
+      <div class="bh"><span class="ic">⚡</span><h2>我的创作路径</h2></div>
+      <p class="sub">一个想法从看到到做完的闭环，缺一步都不算完。</p>
+      <div class="flow">
+        <span>看到资讯/痛点</span><i>→</i><span>亲手实测</span><i>→</i><span>沉淀成 Skill / 小工具</span><i>→</i><span>产品化交付</span><i>→</i><span>复盘写回 𝕏 与博客</span><i>↺</i>
+      </div>
     </div>
-  </div>
-</div></header>
 
-<div class="stats"><div class="wrap">
-  <div class="stat"><b>Agent 创作</b><span>当前主方向</span></div>
-  <div class="stat"><b>1</b><span>MIT 开源引擎</span></div>
-  <div class="stat"><b>3</b><span>在线交互作品</span></div>
-  <div class="stat"><b>27</b><span>引擎自动化测试</span></div>
-  <div class="stat"><b>5min</b><span>push 到上线</span></div>
-</div></div>
+    <div class="block reveal" id="why">
+      <div class="bh"><span class="ic">✦</span><h2>我怎么做事情</h2></div>
+      <p class="sub">四条原则，每条都有落地证据。</p>
+      <div class="grid g4">
+        <div class="mini"><h3>交付优先</h3><p>demo 不算数，能上线、能用、能售后才算数。</p></div>
+        <div class="mini"><h3>零依赖优先</h3><p>能单文件就不上构建链，能静态就不起后端。</p></div>
+        <div class="mini"><h3>诚实当功能</h3><p>估算就标估算，降级就声明降级，不伪造数据。</p></div>
+        <div class="mini"><h3>验收自动化</h3><p>交互矩阵 + 公网探活，不靠肉眼看运气。</p></div>
+      </div>
+    </div>
 
-<section><div class="wrap">
-  <h2>我的创作路径</h2>
-  <p class="sub">一个想法从看到到卖出的闭环，缺一步都不算做完。</p>
-  <div class="flow reveal">
-    <span>看到 AI 资讯/痛点</span><i>→</i><span>亲手实测验证</span><i>→</i><span>沉淀成 Skill / 小工具</span><i>→</i><span>产品化上线交付</span><i>→</i><span>复盘写回 𝕏 与博客</span><i>↺</i>
-  </div>
-</div></section>
+    <div class="block reveal" id="direction">
+      <div class="bh"><span class="ic">🧭</span><h2>我的方向</h2></div>
+      <p class="sub">三件事，按投入排序。</p>
+      <div class="grid g3">
+        <div class="mini"><h3>Agent 创作与 Skill 工程</h3><ul><li>把可重复工作流写成 Skill</li><li>触发词、工作流、验收清单设计</li><li>零依赖引擎与单文件交付</li></ul></div>
+        <div class="mini"><h3>AI 工具实测与分享</h3><ul><li>只写亲手用过的结论</li><li>玩法配可复现步骤</li><li>对贩卖焦虑保持冷静</li></ul></div>
+        <div class="mini"><h3>一人产品化实践</h3><ul><li>需求→生产→部署→收款全链路</li><li>合规先行：备案、白名单、售后边界</li><li>平台担保交易，不碰裸转账</li></ul></div>
+      </div>
+    </div>
 
-<section class="alt" id="direction"><div class="wrap">
-  <h2>我的方向</h2>
-  <p class="sub">三件事，按投入排序。</p>
-  <div class="grid g3">
-    <div class="card reveal"><h3>Agent 创作与 Skill 工程</h3><p>把可重复的工作流写成 Agent Skill：需求分析、代码评审、MCP 工具、地图生成……让 agent 按规程干活而不是即兴发挥。</p><ul><li>skill 设计：触发词、工作流、验收清单</li><li>零依赖引擎：单文件 CLI + 单文件交付物</li><li>自动化验收：浏览器交互矩阵 + 公网 canary</li></ul></div>
-    <div class="card reveal"><h3>AI 工具资讯与实用玩法</h3><p>在 𝕏 持续分享：新工具实测结论、提示词与workflow 技巧、以及对"AI 赚钱学"的冷静观察（比如《搞钱博主的五大特征》）。</p><ul><li>只写亲手用过的结论</li><li>反对贩卖焦虑与韭菜话术</li><li>玩法配可复现步骤</li></ul></div>
-    <div class="card reveal"><h3>一人产品化实践</h3><p>从需求收集、生产、部署、备案到收款售后，一个人跑通微型生意的完整链路，并把每一步写成可复用文档。</p><ul><li>静态交付：服务器只拉文件发文件</li><li>合规先行：备案、白名单、售后边界</li><li>平台担保收款，不碰裸转账</li></ul></div>
-  </div>
-</div></section>
+    <div class="block reveal" id="stack">
+      <div class="bh"><span class="ic">⌘</span><h2>技术栈</h2></div>
+      <p class="sub">只列真用过的。</p>
+      <div class="grid g2">
+        <div class="stackgroup"><h3><i>◆</i>Agent 与 Skill</h3><div class="pills"><span class="cool">ZCode Skill</span><span class="cool">Claude Skill</span><span class="cool">MCP 工具链</span><span class="gray">提示词工作流</span></div></div>
+        <div class="stackgroup"><h3><i>◆</i>前端交付物</h3><div class="pills"><span class="cool">原生 JS/CSS 单文件</span><span class="cool">Canvas 海报</span><span class="cool">高德 JS API</span><span class="gray">移动端触摸</span></div></div>
+        <div class="stackgroup"><h3><i>◆</i>引擎与运维</h3><div class="pills"><span class="cool">Node 零依赖 CLI</span><span class="cool">nginx / Linux</span><span class="cool">cron 交付通道</span><span class="gray">GitHub Actions</span></div></div>
+        <div class="stackgroup"><h3><i>◆</i>验收自动化</h3><div class="pills"><span class="cool">浏览器交互矩阵</span><span class="cool">公网 canary</span><span class="cool">SSH 运维通道</span><span class="gray">截图素材管线</span></div></div>
+      </div>
+    </div>
 
-<section id="why"><div class="wrap">
-  <h2>我怎么做事情</h2>
-  <p class="sub">四条原则，每条都有落地证据，不是口号。</p>
-  <div class="grid g4">
-    <div class="card reveal"><h3>交付优先</h3><p>demo 不算数，能上线、能收款、能售后才算数。</p><p class="proof">旅游地图从 skill 到闲鱼 SKU 全链路在线</p></div>
-    <div class="card reveal"><h3>零依赖优先</h3><p>能单文件就不上构建链，能静态就不起后端。</p><p class="proof">引擎 27 项 node:test，无第三方包</p></div>
-    <div class="card reveal"><h3>诚实当功能</h3><p>估算就标估算，降级就声明降级，坐标绝不伪造。</p><p class="proof">页内"待核/估算"标签 + 白名单反证验收</p></div>
-    <div class="card reveal"><h3>验收自动化</h3><p>每批改动跑交互矩阵与公网探活，不靠肉眼看运气。</p><p class="proof">移动端 28 项断言、cron 通道 canary 轮询</p></div>
-  </div>
-</div></section>
+    <div class="block reveal" id="posts">
+      <div class="bh"><span class="ic">✎</span><h2>精选文章</h2></div>
+      <p class="sub">短文首发 𝕏，长文复盘落在这里。更多见 <a href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">𝕏 主页</a>。</p>
+      <div class="grid g2">
+        <div class="postgroup"><h3><i>❄</i>冷静观察</h3><p class="note">对"AI 搞钱学"话术的拆解系列。</p>
+          <a class="postrow" href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer"><b>搞钱博主的五大特征</b><span>𝕏 · 2026-12-29</span></a>
+        </div>
+        <div class="postgroup"><h3><i>⚗</i>AI 工具实测</h3><p class="note">实测笔记在 𝕏 连载，只写亲手用过的。</p>
+          <a class="postrow" href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer"><b>工具实测笔记（连载）</b><span>𝕏 · 持续更新</span></a>
+        </div>
+        <div class="postgroup"><h3><i>⚙</i>全链路复盘（筹备中）</h3><p class="note">从 Skill 到收款的完整复盘系列。</p>
+          <span class="postrow prep"><b>零依赖引擎设计笔记</b><span>筹备中</span></span>
+          <span class="postrow prep"><b>静态交付与域名备案实战</b><span>筹备中</span></span>
+          <span class="postrow prep"><b>一人产品闭环复盘（含踩坑清单）</b><span>筹备中</span></span>
+        </div>
+        <div class="postgroup"><h3><i>☺</i>写在旁边</h3><p class="note">关于这个博客。</p>
+          <span class="postrow prep"><b>为什么我的项目都没有后端</b><span>筹备中 ·  FAQ 里有简版回答</span></span>
+        </div>
+      </div>
+    </div>
 
-<section class="alt" id="projects"><div class="wrap">
-  <h2>项目案例</h2>
-  <p class="sub">做过的东西不多，但每个都真在线、真有人用或将要用。</p>
-  <div class="grid g2">
-    <div class="card reveal"><h3><span class="ptag">开源 Skill</span>漫游 · 互动旅游地图引擎</h3><p>把旅行攻略变成单文件交互网页：高德底图、逐站步进、分类筛选、人均/整单预算、长图海报。MIT 开源，是本站"一人产品化"的试验田。</p><div class="links"><a href="https://github.com/Sigma429/travel-guide-amap" target="_blank" rel="noreferrer">仓库</a><a href="/tg/t/yantai-demo/" target="_blank" rel="noreferrer">在线示例</a></div>
-      <details class="case"><summary>案例详情</summary><p><b>背景：</b>参考 life-trace-amap 的交互骨架，重做为旅游攻略场景。</p><p><b>我做了什么：</b>数据 schema 与校验、路网实测与降级声明、发布/作品集 CLI、移动端体验专项、下单聊天页与交付通道。</p><p><b>成果：</b>27 项自动化测试；3 份在线示例；push→上线 5 分钟通道。</p></details></div>
-    <div class="card reveal"><h3><span class="ptag">私有站点</span>travel-guide-site 交付站</h3><p>作品集、下单聊天页、订单目录与托管通道；服务器 cron 快进拉取，push 即上线；Key 靠 referer 白名单锁域。</p><div class="links"><a href="/tg/">产品页</a><a href="/tg/works/">画廊</a></div></div>
-    <div class="card reveal"><h3><span class="ptag">本地工具</span>ai-goofish-monitor 闲鱼运营自动化</h3><p>闲鱼侧监控与运营辅助：Web UI、浏览器扩展、任务状态守卫与失败看护；服务于虚拟商品运营环节。</p><div class="links"><span>未公开</span></div></div>
-    <div class="card reveal"><h3><span class="ptag">实验</span>harness 与评审平台等</h3><p>deepseek-harness（多端 agent  harness 框架实验）、code-review-platform（代码评审平台）等仓库，属于"看到→实测→沉淀"路径上的中间产物。</p><div class="links"><a href="https://github.com/Sigma429" target="_blank" rel="noreferrer">GitHub 全列表</a></div></div>
-  </div>
-</div></section>
+    <div class="block reveal" id="project">
+      <div class="bh"><span class="ic">▣</span><h2>项目案例</h2></div>
+      <p class="sub">目前公开的一个，点开即玩。</p>
+      <div class="case">
+        <span class="ptag">开源 Skill</span>
+        <h3>漫游 · 互动旅游地图引擎</h3>
+        <p>把旅行攻略变成单文件交互网页：高德底图、逐站步进、分类筛选、人均/整单预算、长图海报。MIT 开源，是"一人产品化"方向的第一个完整样本。</p>
+        <div class="links"><a href="https://github.com/Sigma429/travel-guide-amap" target="_blank" rel="noreferrer">仓库</a><a href="/tg/t/yantai-demo/" target="_blank" rel="noreferrer">在线示例</a><a href="/tg/order/">下单页</a></div>
+        <details class="xcase"><summary>案例详情</summary>
+          <p><b>背景：</b>参考 life-trace-amap 的交互骨架，重做为旅游攻略场景。</p>
+          <p><b>我做了什么：</b>数据 schema 与校验、路网实测与降级声明、发布/作品集 CLI、移动端体验专项、下单聊天页与静态交付通道。</p>
+          <p><b>成果：</b>27 项自动化测试；3 份在线示例；push→上线 5 分钟通道。</p>
+        </details>
+      </div>
+    </div>
 
-<section id="stack"><div class="wrap">
-  <h2>技术栈</h2>
-  <p class="sub">只列真用过的，按场景分六组。</p>
-  <div class="grid g3">
-    <div class="card reveal"><h3>Agent 与 Skill</h3><p>ZCode / Claude Skill 工程、MCP 工具链、工作流与提示词设计、skill 触发词调优。</p></div>
-    <div class="card reveal"><h3>前端交付物</h3><p>原生 JS/CSS 单文件页面、Canvas 海报、高德 JS API 2.0、移动端触摸与响应式、微信内兼容。</p></div>
-    <div class="card reveal"><h3>引擎与运维</h3><p>Node.js 零依赖 CLI、nginx / Linux、cron 交付通道、GitHub Actions、Let's Encrypt（备案后）。</p></div>
-    <div class="card reveal"><h3>验收自动化</h3><p>浏览器自动化交互矩阵、公网 canary 轮询、截图素材管线、SSH 2222 运维通道。</p></div>
-    <div class="card reveal"><h3>主业栈</h3><p>Java / Spring Boot 中台、Maven、MySQL；中台代码规范、多线程规范的日常实践与评审。</p></div>
-    <div class="card reveal"><h3>运营与合规</h3><p>闲鱼虚拟商品规则、ICP 备案流程、referer 白名单安全模型、售后边界与定价设计。</p></div>
-  </div>
-</div></section>
+    <div class="block reveal" id="log">
+      <div class="bh"><span class="ic">◷</span><h2>近期动态</h2></div>
+      <p class="sub">倒序，只记里程碑。</p>
+      <div class="timeline">
+        <div class="item"><b>2026-12-31</b><p>博客改版上线（左资料卡+右内容栏）；产品站迁 /tg/ 前缀；移动端体验专项收尾。</p></div>
+        <div class="item"><b>2026-12-30</b><p>服务器与域名就绪，产品站全链路部署完成；下单聊天页上线。</p></div>
+        <div class="item"><b>2026-12-29</b><p>𝕏 发《搞钱博主的五大特征》，开始"实测+观察"连载。</p></div>
+        <div class="item"><b>2026-12-24</b><p>travel-guide skill v1 开源（MIT）。</p></div>
+      </div>
+    </div>
 
-<section class="alt" id="posts"><div class="wrap">
-  <h2>文章与分享</h2>
-  <p class="sub">短文在 𝕏 首发，长文复盘落在这里（筹备中）。</p>
-  <div class="post reveal"><span class="d">2026-12-29</span><div><b>搞钱博主的五大特征</b><p>对"AI 搞钱学"话术的冷静拆解：认知课、名额倒计时、私域漏斗……转发前先对照这五条。<a href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">→ 𝕏 原文</a></p></div></div>
-  <div class="post reveal"><span class="d">筹备</span><div><b>长文系列：从 Skill 到收款的全链路复盘</b><p>零依赖引擎设计 / 静态交付与备案实战 / 虚拟商品闭环，含完整踩坑清单（引导层遮罩、payload 翻倍、cron 静默失败、nginx alias 与 regex 抢占……）。</p></div></div>
-  <div class="post reveal"><span class="d">常驻</span><div><b>AI 热门资讯与实用玩法</b><p>每周在 𝕏 更新实测结论与可复现步骤；只写亲手用过的。<a href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">→ 关注看最新</a></p></div></div>
-</div></section>
+    <div class="block reveal" id="coop">
+      <div class="bh"><span class="ic">☍</span><h2>交流与合作</h2></div>
+      <p class="sub">都在 𝕏 私信开局。</p>
+      <div class="grid g3">
+        <div class="mini"><h3>AI 话题交流</h3><p>工具实测、提示词与 workflow 设计，互关互拍。</p></div>
+        <div class="mini"><h3>Skill / 引擎定制</h3><p>地图类、单文件交付类 Agent Skill 的需求分析与实现。</p></div>
+        <div class="mini"><h3>技术约稿</h3><p>全链路复盘系列开放约稿与转载（署名+原文链接即可）。</p></div>
+      </div>
+    </div>
 
-<section id="log"><div class="wrap">
-  <h2>近期动态</h2>
-  <div class="timeline">
-    <div class="item reveal"><b>2026-12-31</b><p>博客换装上线（参考站风格）；产品站迁 /tg/ 前缀；SSH 2222 运维通道启用；移动端体验专项收尾。</p></div>
-    <div class="item reveal"><b>2026-12-30</b><p>上海 ECS 部署完成、ICP 备案提交；高德白名单实测生效；下单聊天页上线。</p></div>
-    <div class="item reveal"><b>2026-12-29</b><p>𝕏 发《搞钱博主的五大特征》，开始"AI 资讯+实用玩法"连载。</p></div>
-    <div class="item reveal"><b>2026-12-28</b><p>travel-guide-site 站点建立；ToC 体验批合入引擎。</p></div>
-    <div class="item reveal"><b>2026-12-24</b><p>travel-guide skill v1 开源（MIT）。</p></div>
-  </div>
-</div></section>
-
-<section class="alt" id="coop"><div class="wrap">
-  <h2>交流与合作</h2>
-  <p class="sub">小单走平台担保，大聊走 𝕏 私信。</p>
-  <div class="grid g4">
-    <div class="card reveal"><h3>AI 话题交流</h3><p>工具实测、提示词与 workflow 设计，互关互拍。</p><div class="links"><a href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">𝕏 私信</a></div></div>
-    <div class="card reveal"><h3>定制互动旅游地图</h3><p>49–139 元/单，48h 交付含 1 年托管。</p><div class="links"><a href="/tg/order/">下单页</a></div></div>
-    <div class="card reveal"><h3>Skill / 引擎定制</h3><p>地图类、单文件交付类 Agent Skill 的需求分析与实现。</p><div class="links"><a href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">𝕏 私信</a></div></div>
-    <div class="card reveal"><h3>技术约稿</h3><p>全链路复盘系列开放约稿与转载（署名+原文链接即可）。</p><div class="links"><a href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">𝕏 私信</a></div></div>
-  </div>
-</div></section>
-
-<section id="faq"><div class="wrap">
-  <h2>常见问答</h2>
-  <details class="faq reveal"><summary>你是谁？</summary><p>沐兮，白天 Java 中台工程师，晚上 Agent 创作者与一人产品实践者。𝕏 @muxi209_ai，GitHub Sigma429。</p></details>
-  <details class="faq reveal"><summary>这个博客写什么？</summary><p>三块：AI 工具实测与玩法、Agent/Skill 工程实践、一人产品化全链路复盘。短文先发 𝕏，长文落这里。</p></details>
-  <details class="faq reveal"><summary>旅游地图项目和博客什么关系？</summary><p>它是我"一人产品化"方向的第一个完整样本，占博客篇幅一小部分；产品与下单入口在 /tg/ 下。</p></details>
-  <details class="faq reveal"><summary>为什么你的项目都没有后端？</summary><p>静态单文件 + cron 拉取把运维面压到最小，客户侧零安装；智能放在 Agent 履约侧。这是选择，不是能力边界。</p></details>
-</div></section>
+    <div class="block reveal" id="faq">
+      <div class="bh"><span class="ic">?</span><h2>常见问答</h2></div>
+      <details class="faq"><summary>你是谁？</summary><p>沐兮，Agent 创作者与技术博主；𝕏 @muxi209_ai，GitHub Sigma429。白天上班写代码，晚上把想法做成产品。</p></details>
+      <details class="faq"><summary>这个博客写什么？</summary><p>三块：AI 工具实测与玩法、Agent/Skill 工程实践、一人产品化全链路复盘。短文先发 𝕏，长文落这里。</p></details>
+      <details class="faq"><summary>旅游地图项目和博客什么关系？</summary><p>它是我产品化方向的第一个完整样本，占博客篇幅很小；产品与下单入口见项目案例卡片。</p></details>
+      <details class="faq"><summary>为什么你的项目都没有后端？</summary><p>静态单文件 + 定时拉取把运维面压到最小，使用侧零安装；智能放在 Agent 履约侧。这是选择，不是能力边界。</p></details>
+    </div>
+  </main>
+</div>
 
 <footer id="contact"><div class="wrap">
   <a class="x" href="https://x.com/muxi209_ai" target="_blank" rel="noreferrer">𝕏 @muxi209_ai</a>
   <a href="https://github.com/Sigma429" target="_blank" rel="noreferrer">GitHub</a>
   <a href="/tg/">旅游地图产品页</a>
-  <a href="/tg/order/">下单聊天页</a>
   <span style="margin-left:auto">© 2026 沐兮<span id="icp"></span></span>
 </div></footer>
 
@@ -252,7 +282,7 @@ footer .x{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(1
   var els=document.querySelectorAll('.reveal');
   if(!('IntersectionObserver' in window)){Array.prototype.forEach.call(els,function(el){el.classList.add('in');});}
   else{
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
     Array.prototype.forEach.call(els,function(el){io.observe(el);});
   }
   fetch('/tg/site.json').then(function(r){return r.ok?r.json():null;}).then(function(j){
