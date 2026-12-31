@@ -6,7 +6,11 @@
     </linearGradient>
   </defs>
   <rect width="120" height="120" rx="30" fill="url(#g)"/>
-  <text x="58" y="80" font-size="58" font-weight="800" text-anchor="middle" fill="#ffffff" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">沐</text>
-  <circle cx="93" cy="28" r="9" fill="#e85d17"/>
-  <circle cx="93" cy="28" r="9" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/>
+  <!-- 翻开的书：阅读与写作 -->
+  <path fill="#ffffff" d="M60 74c-9-7-22-9-33-7v31c11-2 24 0 33 7 9-7 22-9 33-7V67c-11-2-24 0-33 7z"/>
+  <path fill="url(#g)" opacity=".28" d="M60 74v31c-9-7-22-9-33-7v-6c11-2 24 0 33 6 9-6 22-8 33-6v6c-11-2-24 0-33 6z"/>
+  <rect x="58.6" y="72" width="2.8" height="32" rx="1.4" fill="#2d48d8" opacity=".35"/>
+  <!-- Agent 火花：四角星 -->
+  <path fill="#ff8b4d" d="M60 18l6.2 15.8L82 40l-15.8 6.2L60 62l-6.2-15.8L38 40l15.8-6.2z"/>
+  <circle cx="88" cy="24" r="5" fill="#ffffff" opacity=".85"/>
 </svg>
